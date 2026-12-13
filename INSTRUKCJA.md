@@ -20,7 +20,7 @@ Instalacja i klucze: [README.md](README.md). Ta instrukcja zakłada, że aplikac
 2. Kliknij **+ Nowy** (albo **Nowy wykład**), wpisz nazwę, np. „OiAK lab 3”, i kliknij **Utwórz**.
 3. W panelu asystenta rozwiń **Materiały**, wklej ścieżkę do folderu przedmiotu i kliknij **Zapisz i wczytaj materiały**. Ten krok jest opcjonalny, ale bez materiałów asystent odpowiada tylko z wiedzy ogólnej.
 4. Wybierz **Źródło dźwięku**, kliknij **Rozpocznij transkrypcję**, wskaż kartę z wykładem i zaznacz **Udostępnij dźwięk karty**.
-5. Gdy padnie pytanie, poczekaj na podpowiedź (włączone *Podpowiedzi na bieżąco*) albo naciśnij **Alt+Shift**. Na koniec kliknij **Zakończ transkrypcję**.
+5. Gdy padnie pytanie, naciśnij **Alt+Shift**. Jeśli włączysz przełącznik *Podpowiedzi na bieżąco*, asystent będzie odpowiadał sam. Na koniec kliknij **Zakończ transkrypcję**.
 
 ## 2. Ekran aplikacji
 
@@ -107,12 +107,12 @@ Oba szybkie przyciski przełączają tryb na **Pełniej**.
 
 ### 4.4. Podpowiedzi na bieżąco, Pauza, Zrzut ekranu
 
-- **Podpowiedzi na bieżąco** (przełącznik, domyślnie włączony): każdy rozpoznany fragment trafia do **bufora**. Gdy mówiący zrobi ok. 1,5 s przerwy, cały bufor idzie do asystenta jako „nowa wypowiedź”. Asystent sam ocenia, co to jest:
+- **Podpowiedzi na bieżąco** (przełącznik, domyślnie wyłączony): każdy rozpoznany fragment trafia do **bufora**. Gdy mówiący zrobi ok. 1,5 s przerwy, cały bufor idzie do asystenta jako „nowa wypowiedź”. Asystent sam ocenia, co to jest:
   - pytanie, problem albo błąd: podpowiedź w formacie wybranego trybu;
   - sprawy organizacyjne albo luźna rozmowa: jedna krótka linia;
   - urwany fragment: *(fragment — czekam na resztę)*.
 
-  Kolejna automatyczna podpowiedź przychodzi **najwcześniej 8 s po poprzedniej**, żebyś zdążył ją przeczytać. Wybór przełącznika zapamiętuje przeglądarka. Ta funkcja kosztuje najwięcej ([README → Koszty](README.md#6-koszty)), więc wyłącz ją, gdy jej nie potrzebujesz.
+  Kolejna automatyczna podpowiedź przychodzi **najwcześniej 8 s po poprzedniej**, żebyś zdążył ją przeczytać. Gdy przełącznik jest wyłączony, bufor nadal się zapełnia, a wysyłasz go skrótem **Alt+Shift**. Wybór przełącznika zapamiętuje przeglądarka. Ta funkcja kosztuje najwięcej ([README → Koszty](README.md#6-koszty)), więc wyłącz ją, gdy jej nie potrzebujesz.
 - **Pauza** (**Ctrl+Alt** z lewym Altem albo **F4**) zostawia bieżącą podpowiedź na ekranie, a transkrypcja trwa dalej. Nowe fragmenty nie trafiają do bufora (notatka liczy pominięte), ale zostają w transkrypcji, więc kolejna podpowiedź je uwzględni. W pauzie nadal działają **Alt+Shift** i **Zrzut ekranu**. Ten sam skrót albo przycisk **Wznów podpowiedzi** kończy pauzę.
 - **Zrzut ekranu** (**Ctrl+Shift**: naciśnij oba i puść, bez innych klawiszy) wysyła od razu do asystenta bieżącą klatkę udostępnionej karty lub ekranu: slajd, kod, schemat, komunikat błędu. Dołącza też transkrypcję i wpisane pytanie. Działa tylko przy źródle **Karta / ekran komputera**. Miniatura pokazuje, co zostało wysłane. Zrzut nie jest zapisywany na dysku.
 

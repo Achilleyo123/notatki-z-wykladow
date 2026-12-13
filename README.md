@@ -126,7 +126,7 @@ Nie musisz ich zmieniać. Tak wygląda aplikacja po instalacji:
 | Model GPT | **GPT-6.2 Sol** | dobra jakość i szybka odpowiedź (pierwsze słowa po ok. 3 s) |
 | Effort podpowiedzi | **medium** | jak długo model „myśli” przed odpowiedzią |
 | Tryb asystenta | **Szybko (krócej)** | krótka odpowiedź do powiedzenia od razu |
-| Podpowiedzi na bieżąco | **włączone** | asystent sam odpowiada, gdy w transkrypcji padnie pytanie |
+| Podpowiedzi na bieżąco | **wyłączone** | podpowiedź tylko na żądanie (Alt+Shift). Po włączeniu przełącznika asystent sam odpowiada, gdy w transkrypcji padnie pytanie |
 | Przeglądarka | wybierasz przy starcie | Chrome lub Edge |
 
 Opis wszystkich pól w Ustawieniach znajdziesz w [INSTRUKCJA.md → Ustawienia](INSTRUKCJA.md#7-ustawienia).
@@ -200,7 +200,7 @@ Automatyczna pauza po ciszy (domyślnie 90 s) zatrzymuje wysyłanie dźwięku po
 
 - Każda podpowiedź wysyła materiały przedmiotu, końcówkę transkrypcji i pytanie. Materiały są przez ok. 30 minut trzymane w pamięci podręcznej OpenAI, więc kolejne podpowiedzi kosztują dużo mniej niż pierwsza.
 - Przykład dla GPT-6.2 Sol i ok. 100 tys. tokenów materiałów (cały przedmiot): pierwsza podpowiedź ok. 0,25 USD, kolejne ok. 2–4 centy. Bez wczytanych materiałów ok. 1–2 centy.
-- **Podpowiedzi na bieżąco** przy ciągłym mówieniu tworzą podpowiedź co ok. 15–25 s. Z pełnymi materiałami to orientacyjnie 3–10 USD za 1,5 h. Gdy nic się nie dzieje albo nie potrzebujesz podpowiedzi, wyłącz przełącznik albo włącz **Pauzę**. Podpowiedzi na żądanie (Alt+Shift) kosztują tylko wtedy, gdy o nie poprosisz.
+- **Podpowiedzi na bieżąco** przy ciągłym mówieniu tworzą podpowiedź co ok. 15–25 s. Z pełnymi materiałami to orientacyjnie 3–10 USD za 1,5 h. Dlatego przełącznik jest domyślnie wyłączony. Włączaj go na zajęciach, na których naprawdę go potrzebujesz, a w przerwach używaj **Pauzy**. Podpowiedzi na żądanie (Alt+Shift) kosztują tylko wtedy, gdy o nie poprosisz.
 - GPT-6 Luna jest ok. 20 razy tańszy od GPT-6.2 Sol, ale odpowiada prościej. GPT-6.3 Astra jest najlepszy i ok. 4 razy droższy.
 - Przez Anthropic API (Claude Opus 5.5) koszt jest wyższy: kilka do kilkunastu USD za 1,5 h z podpowiedziami na bieżąco.
 

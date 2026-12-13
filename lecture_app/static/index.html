@@ -59,7 +59,7 @@
           </details>
           <div class="ask-row"><textarea id="assistant-question" rows="2" maxlength="3000" placeholder="Pytanie (opcjonalnie). Alt+Shift wysyła bufor i to pytanie; przy pustym buforze asystent odpowie na ostatnie pytanie z transkrypcji."></textarea><button type="button" id="assist-btn" class="primary">Podpowiedz <kbd>Alt+Shift</kbd></button></div>
           <div class="quick-row"><button type="button" class="small quick" data-question="Przejdź po kolei przez moje rozwiązania z bieżących zajęć (pliki z grupy focus) i wyjaśnij, co robi każdy fragment kodu, tak żebym umiał je obronić przed prowadzącym.">Wyjaśnij moje rozwiązania</button><button type="button" class="small quick" data-question="O co prowadzący może mnie dopytać w moich rozwiązaniach z bieżących zajęć? Podaj pytania i krótkie odpowiedzi oparte na moim kodzie.">O co może dopytać prowadzący?</button><button type="button" id="assist-stop" class="small danger subtle" hidden>Przerwij <kbd>Esc</kbd></button></div>
-          <div class="hint-row"><label class="auto-toggle" title="Po chwili ciszy wszystko z bufora idzie do asystenta; kolejna podpowiedź najwcześniej 8 s po poprzedniej"><input type="checkbox" id="auto-hints" checked> Podpowiedzi na bieżąco</label><button type="button" id="hints-pause" class="small" title="Podpowiedź zostaje na ekranie, transkrypcja trwa dalej">Pauza <kbd>Ctrl+Alt</kbd></button><button type="button" id="shot-btn" class="small" title="Klatka udostępnionego ekranu trafia od razu do asystenta (razem z wpisanym pytaniem)">Zrzut ekranu <kbd>Ctrl+Shift</kbd></button></div>
+          <div class="hint-row"><label class="auto-toggle" title="Po chwili ciszy wszystko z bufora idzie do asystenta; kolejna podpowiedź najwcześniej 8 s po poprzedniej"><input type="checkbox" id="auto-hints"> Podpowiedzi na bieżąco</label><button type="button" id="hints-pause" class="small" title="Podpowiedź zostaje na ekranie, transkrypcja trwa dalej">Pauza <kbd>Ctrl+Alt</kbd></button><button type="button" id="shot-btn" class="small" title="Klatka udostępnionego ekranu trafia od razu do asystenta (razem z wpisanym pytaniem)">Zrzut ekranu <kbd>Ctrl+Shift</kbd></button></div>
           <div id="pause-note" class="pause-note" hidden></div>
           <div class="buffer-box"><div class="buffer-head"><strong>Bufor</strong><span class="muted">co padło od ostatniej podpowiedzi</span><button type="button" id="buffer-clear" class="small subtle">Wyczyść <kbd>Esc</kbd></button></div><div id="hint-buffer" class="hint-buffer placeholder">Pusto</div></div>
           <div id="assistant-status" class="muted"></div>
@@ -74,6 +74,6 @@
   </main>
   <div id="dialog-backdrop" class="dialog-backdrop" hidden><form id="dialog-form" class="dialog"><h2 id="dialog-title"></h2><p id="dialog-description"></p><input id="dialog-input" maxlength="120"><div class="dialog-actions"><button type="button" id="dialog-cancel">Anuluj</button><button type="submit" id="dialog-confirm" class="primary">Zapisz</button></div></form></div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="/static/app.js?v=20261213-providers1" defer></script>
+  <script src="/static/app.js?v=20261213-autohints-off1" defer></script>
 </body>
 </html>

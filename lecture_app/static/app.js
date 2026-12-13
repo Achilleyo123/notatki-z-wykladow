@@ -139,7 +139,8 @@ function stopAssist() {if(state.assistAbort){state.assistAbort.abort();}}
 // Live hints, as in the interview assistant: every heard fragment goes to a buffer, and after a short
 // pause in speech the buffer is sent. A new hint waits at least MIN_READ_MS after the previous one finished.
 const GAP_MS=1500, SPEECH_GRACE_MS=1000, MIN_READ_MS=8000;
-state.autoHints=(()=>{try{return localStorage.getItem('autoHints')!=='0';}catch{return true;}})();
+// Off until turned on (each automatic hint is a paid request); the choice is then remembered in this browser.
+state.autoHints=(()=>{try{return localStorage.getItem('autoHints')==='1';}catch{return false;}})();
 state.hintsPaused=false;state.flushTimer=null;state.hintBuffer=[];state.lastAnswerDoneAt=0;state.assistAuto=false;state.missedFragments=0;
 state.shownAnswer='';
 
