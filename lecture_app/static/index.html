@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transkrypcja wykładów</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header><div><span class="eyebrow">LOKALNA TRANSKRYPCJA</span><h1>Transkrypcja wykładów</h1><p>Czytaj wykład na żywo. Tekst zapisuje się automatycznie na komputerze.</p></div><div class="header-actions"><span id="key-status" class="badge">Sprawdzam klucz…</span><button id="settings-btn" type="button">⚙ Ustawienia</button></div></header>
+  <main>
+    <aside class="sidebar">
+      <div class="aside-head"><h2>Wykłady</h2><button id="new-btn" class="primary small">+ Nowy</button></div>
+      <div id="sessions" class="sessions"></div>
+      <div class="sidebar-tip">Transkrypcje znajdziesz w folderze <strong>data</strong> jako pliki TXT. Sesję możesz usunąć z poziomu aplikacji.</div>
+    </aside>
+    <section class="workspace">
+      <div id="settings-view" hidden>
+        <div class="settings-head"><div><span class="eyebrow">KONFIGURACJA</span><h2>Ustawienia aplikacji</h2><p>Wybierz model transkrypcji. Polecany model pokazuje tekst na żywo.</p></div><button id="settings-back" type="button">Wróć</button></div>
+        <form id="settings-form" class="settings-form">
+          <label>Klucz OpenAI API<input id="api-key" type="password" autocomplete="off" placeholder="Wklej nowy klucz API"></label><small id="saved-key-status">Puste pole nie zmienia zapisanego klucza.</small>
+          <label>Transkrypcja na żywo<select id="transcription-model"></select></label>
+          <label>Automatyczna pauza po ciszy (sekundy)<input id="silence-pause-seconds" type="number" min="0" max="3600" step="1" required></label>
+          <small>Domyślnie 90 sekund. Wpisz 0, aby wyłączyć automatyczną pauzę. Inne wartości: od 15 do 3600 sekund.</small>
+          <p class="hint">Klucz zapisuje się w magazynie poświadczeń Windows. Model i czas pauzy zapisują się lokalnie. Zmiany działają od następnej transkrypcji.</p>
+          <h3 class="settings-section">Asystent zajęć (podpowiedzi)</h3>
+          <label>Dostawca podpowiedzi<select id="answer-provider"></select></label><small id="provider-status"></small>
+          <div id="cli-login-row" class="claude-login-row"><button id="cli-login" type="button">Zaloguj</button><button id="cli-recheck" type="button">Sprawdź ponownie</button></div>
+          <div id="openai-fields" style="display:contents">
+          <label>Model GPT<select id="openai-model"></select></label>
+          </div>
+          <div id="claude-fields" style="display:contents">
+          <label>Model Claude<select id="answer-model"></select></label>
+          </div>
+          <div id="claude-api-fields" style="display:contents">
+          <label>Klucz Anthropic API<input id="anthropic-key" type="password" autocomplete="off" placeholder="Wklej nowy klucz Anthropic"></label><small id="anthropic-key-status">Puste pole nie zmienia zapisanego klucza.</small>
+          <label>ID workspace'u Anthropic (opcjonalnie)<input id="anthropic-workspace-id" autocomplete="off" placeholder="wrkspc_…"></label><small id="workspace-status">Potrzebne tylko dla klucza bez przypisanego workspace'u.</small>
+          </div>
+          <label>Effort podpowiedzi<select id="live-effort"></select></label>
+          <button class="primary" type="submit">Zapisz ustawienia</button>
+        </form>
+      </div>
+      <div id="empty" class="empty"><div class="empty-icon">✦</div><h2>Zacznij od nowego wykładu</h2><p>Wybierz kartę z dźwiękiem lub mikrofon. Udostępnianie uruchamiasz samodzielnie w przeglądarce.</p><button id="empty-new" class="primary">Nowy wykład</button></div>
+      <div id="session-view" hidden>
+        <div class="view-toggles" role="group" aria-label="Widoczne panele"><span>Pokaż:</span><button type="button" data-panel="banner">Baner</button><button type="button" data-panel="sessions">Wykłady</button><button type="button" data-panel="head">Nagłówek</button><button type="button" data-panel="controls">Sterowanie</button><button type="button" data-panel="transcript">Transkrypcja</button><button type="button" data-panel="materials">Materiały</button><button type="button" data-panel="ask">Wpisz pytanie</button><button type="button" data-panel="buffer">Bufor</button><button type="button" data-panel="history">Przebieg</button></div>
+        <div class="session-head"><div><span id="session-date" class="eyebrow"></span><h2 id="session-title"></h2><div id="session-state" class="muted"></div></div><div class="actions"><a id="download-text" class="download-link" href="#">Pobierz TXT</a><button id="delete-btn" class="danger subtle">Usuń sesję</button></div></div>
+        <div class="session-grid">
+        <div class="capture-panel">
+          <div class="capture-controls"><label>Źródło dźwięku <select id="source"><option value="screen">Karta / ekran komputera</option><option value="mic">Mikrofon</option></select></label><button id="start-btn" class="primary">Rozpocznij transkrypcję</button><button id="stop-btn" class="danger" hidden>Zakończ transkrypcję</button><span id="timer">00:00:00</span></div>
+          <p class="hint">Dla wykładu w przeglądarce wybierz kartę i zaznacz „Udostępnij dźwięk karty”. Jeśli wykład jest w innej aplikacji, wybierz ekran z dźwiękiem systemowym, o ile przeglądarka oferuje tę opcję.</p>
+          <div class="live"><strong>Transkrypcja na żywo</strong><div id="partial" class="partial">Oczekiwanie na dźwięk…</div><div id="transcript" class="transcript"></div></div>
+        </div>
+        <section id="assistant-panel" class="assistant-panel" aria-label="Asystent zajęć">
+          <div class="assistant-head"><div><span class="eyebrow">ASYSTENT ZAJĘĆ</span><h3>Podpowiedzi z materiałów przedmiotu</h3></div><div class="mode-toggle" role="group" aria-label="Tryb asystenta"><button type="button" class="mode active" data-mode="live" title="Krótka odpowiedź do powiedzenia od razu">Szybko (krócej)</button><button type="button" class="mode" data-mode="group" title="Dokładne wyjaśnienie krok po kroku, z odwołaniem do Twojego kodu i uzupełnieniem odpowiedzi prowadzącego">Pełniej</button></div></div>
+          <details id="assistant-folders" class="folders"><summary id="materials-summary">Materiały: nie wybrano folderu</summary>
+            <label>Folder przedmiotu<input id="subject-dir" autocomplete="off" placeholder="np. C:\Users\…\Studia\Semestr 3\Organizacja i architektura komputerów"></label>
+            <label>Folder bieżących zajęć (opcjonalnie, czytany w pierwszej kolejności)<input id="focus-dir" autocomplete="off" placeholder="np. …\Laboratorium 1"></label>
+            <div class="folder-actions"><button type="button" id="folders-save" class="small">Zapisz i wczytaj materiały</button></div>
+            <ul id="materials-list" class="materials-list"></ul>
+          </details>
+          <div class="ask-row"><textarea id="assistant-question" rows="2" maxlength="3000" placeholder="Pytanie (opcjonalnie). Alt+Shift wysyła bufor i to pytanie; przy pustym buforze asystent odpowie na ostatnie pytanie z transkrypcji."></textarea><button type="button" id="assist-btn" class="primary">Podpowiedz <kbd>Alt+Shift</kbd></button></div>
+          <div class="quick-row"><button type="button" class="small quick" data-question="Przejdź po kolei przez moje rozwiązania z bieżących zajęć (pliki z grupy focus) i wyjaśnij, co robi każdy fragment kodu, tak żebym umiał je obronić przed prowadzącym.">Wyjaśnij moje rozwiązania</button><button type="button" class="small quick" data-question="O co prowadzący może mnie dopytać w moich rozwiązaniach z bieżących zajęć? Podaj pytania i krótkie odpowiedzi oparte na moim kodzie.">O co może dopytać prowadzący?</button><button type="button" id="assist-stop" class="small danger subtle" hidden>Przerwij <kbd>Esc</kbd></button></div>
+          <div class="hint-row"><label class="auto-toggle" title="Po chwili ciszy wszystko z bufora idzie do asystenta; kolejna podpowiedź najwcześniej 8 s po poprzedniej"><input type="checkbox" id="auto-hints" checked> Podpowiedzi na bieżąco</label><button type="button" id="hints-pause" class="small" title="Podpowiedź zostaje na ekranie, transkrypcja trwa dalej">Pauza <kbd>Ctrl+Alt</kbd></button><button type="button" id="shot-btn" class="small" title="Klatka udostępnionego ekranu trafia od razu do asystenta (razem z wpisanym pytaniem)">Zrzut ekranu <kbd>Ctrl+Shift</kbd></button></div>
+          <div id="pause-note" class="pause-note" hidden></div>
+          <div class="buffer-box"><div class="buffer-head"><strong>Bufor</strong><span class="muted">co padło od ostatniej podpowiedzi</span><button type="button" id="buffer-clear" class="small subtle">Wyczyść <kbd>Esc</kbd></button></div><div id="hint-buffer" class="hint-buffer placeholder">Pusto</div></div>
+          <div id="assistant-status" class="muted"></div>
+          <div id="hint-heard" class="hint-heard"></div>
+          <div id="shot-box" class="shot-box" hidden><img id="shot-thumb" alt="Zrzut udostępnionego ekranu wysłany do asystenta"><span>Zrzut wysłany do asystenta</span></div>
+          <div id="assistant-answer" class="answer"><p class="placeholder">Gdy padnie pytanie (od prowadzącego albo kogoś z grupy), naciśnij Alt+Shift. Asystent przeczyta końcówkę transkrypcji i materiały przedmiotu.</p></div>
+          <details id="assistant-history-box" class="history"><summary>Wcześniejsze podpowiedzi (<span id="assistant-count">0</span>)</summary><div id="assistant-history"></div></details>
+        </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="dialog-backdrop" class="dialog-backdrop" hidden><form id="dialog-form" class="dialog"><h2 id="dialog-title"></h2><p id="dialog-description"></p><input id="dialog-input" maxlength="120"><div class="dialog-actions"><button type="button" id="dialog-cancel">Anuluj</button><button type="submit" id="dialog-confirm" class="primary">Zapisz</button></div></form></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js?v=20261213-providers1" defer></script>
+</body>
+</html>

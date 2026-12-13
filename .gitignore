@@ -1,0 +1,10 @@
+# local data: transcripts, settings, logs (never commit)
+data/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+# personal folders that are not part of the app
+backup-*/
+debuggowanie/
+.claude/
